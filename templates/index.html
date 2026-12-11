@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Caption Pro</title>
+  <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          background: #f5f7fa;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+      }
+      .container {
+          max-width: 640px;
+          width: 100%;
+          background: #fff;
+          border-radius: 16px;
+          padding: 40px;
+          box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      }
+      h1 { font-size: 24px; margin-bottom: 8px; color: #1a1a1a; }
+      .subtitle { color: #666; font-size: 14px; margin-bottom: 24px; }
+      .upload-area {
+          border: 2px dashed #d0d5dd;
+          border-radius: 12px;
+          padding: 40px 20px;
+          text-align: center;
+          cursor: pointer;
+          transition: border-color 0.2s;
+          margin-bottom: 20px;
+      }
+      .upload-area:hover { border-color: #4f46e5; }
+      .upload-area input { display: none; }
+      .upload-area label { cursor: pointer; color: #4f46e5; font-weight: 500; }
+      .preview { text-align: center; margin-bottom: 20px; }
+      .preview img { max-width: 100%; max-height: 300px; border-radius: 8px; }
+      button {
+          width: 100%;
+          padding: 14px;
+          background: #4f46e5;
+          color: #fff;
+          border: none;
+          border-radius: 8px;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+      }
+      button:hover { background: #4338ca; }
+      .results { margin-top: 24px; }
+      .result-card {
+          background: #f9fafb;
+          border-radius: 8px;
+          padding: 16px;
+          margin-bottom: 12px;
+      }
+      .result-card h3 {
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: #6b7280;
+          margin-bottom: 6px;
+      }
+      .result-card p { font-size: 15px; color: #1a1a1a; line-height: 1.5; }
+      .spinner {
+          display: none;
+          text-align: center;
+          margin: 16px 0;
+          color: #666;
+      }
+  </style>
+</head>
+<body>
+  <div class="container">
+      <h1>🖼️ Image Caption Pro</h1>
+      <p class="subtitle">Turn any image into accessible, search-optimized alt text and captions.</p>
+
+      <form method="POST" enctype="multipart/form-data" id="uploadForm">
+          <div class="upload-area" onclick="document.getElementById('imageInput').click()">
+              <input type="file" name="image" id="imageInput" accept="image/*" required>
+              <label for="imageInput">Click to upload an image</label>
+              <p style="color:#9ca3af; font-size:13px; margin-top:8px;">PNG, JPG, WEBP up to 5MB</p>
+          </div>
+
+          <div class="preview" id="preview" style="display:none;">
+              <img id="previewImg" src="" alt="Preview">
+          </div>
+
+          <div class="spinner" id="spinner">Generating caption...</div>
+
+          <button type="submit" id="submitBtn">Generate Caption</button>
+      </form>
+
+      {% if caption %}
+      <div class="results">
+          <div class="result-card">
+              <h3>📝 Caption</h3>
+              <p>{{ caption }}</p>
+          </div>
+          <div class="result-card">
+              <h3>♿ Alt Text (SEO-friendly)</h3>
+              <p>{{ alt_text }}</p>
+          </div>
+      </div>
+      {% endif %}
+
+      {% if image_url %}
+      <div class="preview" style="margin-top:20px;">
+          <img src="{{ image_url }}" alt="Uploaded image">
+      </div>
+      {% endif %}
+  </div>
+
+  <script>
+      const imageInput = document.getElementById('imageInput');
+      const preview = document.getElementById('preview');
+      const previewImg = document.getElementById('previewImg');
+      const spinner = document.getElementById('spinner');
+      const submitBtn = document.getElementById('submitBtn');
+      const form = document.getElementById('uploadForm');
+
+      imageInput.onchange = (e) => {
+          const file = e.target.files[0];
+          if (file) {
+              previewImg.src = URL.createObjectURL(file);
+              preview.style.display = 'block';
+          }
+      };
+
+      form.onsubmit = () => {
+          spinner.style.display = 'block';
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Processing...';
+      };
+  </script>
+</body>
+</html>
